@@ -1,0 +1,80 @@
+<main class="auth-page container">
+  <div class="auth-layout" [class.is-register]="mode() === 'register'">
+  <section class="auth-card">
+    <span class="auth-eyebrow">MYSTORE ACCOUNT</span>
+    @if (verifying()) {
+      <h1>Verify your email</h1>
+      <p class="auth-copy">Enter the 6-digit code we sent to <strong>{{ pendingEmail() }}</strong>.</p>
+      @if (message()) { <p class="form-message">{{ message() }}</p> }
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+      <form (submit)="verify($event, otp.value)">
+        <label for="otp">Verification code</label>
+        <input #otp id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+        <button class="auth-submit" type="submit" [disabled]="loading()">{{ loading() ? 'VERIFYING…' : 'VERIFY EMAIL' }}</button>
+      </form>
+    } @else if (recoveryStep() === 'request') {
+      <h1>Forgot your password?</h1>
+      <p class="auth-copy">Enter the email address on your account and we’ll send you a reset code.</p>
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+      <form (submit)="requestPasswordReset($event, email.value)">
+        <label for="recovery-email">Email address</label>
+        <input #email id="recovery-email" name="email" type="email" autocomplete="email" required>
+        <button class="auth-submit" type="submit" [disabled]="loading()">{{ loading() ? 'SENDING CODE…' : 'SEND RESET CODE' }}</button>
+      </form>
+      <p class="auth-switch"><button class="auth-text-button" type="button" (click)="cancelPasswordRecovery()">Back to log in</button></p>
+    } @else if (recoveryStep() === 'reset') {
+      <h1>Reset your password</h1>
+      <p class="auth-copy">Enter the code sent to <strong>{{ pendingEmail() }}</strong>, then choose a new password.</p>
+      @if (message()) { <p class="form-message" role="status">{{ message() }}</p> }
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+      <form (submit)="resetPassword($event, otp.value, newPassword.value, confirmPassword.value)">
+        <label for="reset-otp">Reset code</label>
+        <input #otp id="reset-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+        <label for="new-password">New password</label>
+        <input #newPassword id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+        <label for="confirm-password">Confirm new password</label>
+        <input #confirmPassword id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required>
+        <button class="auth-submit" type="submit" [disabled]="loading()">{{ loading() ? 'RESETTING PASSWORD…' : 'RESET PASSWORD' }}</button>
+      </form>
+      <p class="auth-switch"><button class="auth-text-button" type="button" [disabled]="loading()" (click)="resendPasswordResetCode()">Send a new code</button><span class="switch-separator"> · </span><button class="auth-text-button" type="button" (click)="cancelPasswordRecovery()">Back to log in</button></p>
+    } @else if (mode() === 'register') {
+      <h1>Create your account</h1>
+      <p class="auth-copy">Join us and keep your favourite finds close.</p>
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+      <form (submit)="register($event, name.value, email.value, password.value)">
+        <label for="name">Full name</label>
+        <input #name id="name" name="name" type="text" autocomplete="name" minlength="3" maxlength="30" required>
+        <label for="register-email">Email address</label>
+        <input #email id="register-email" name="email" type="email" autocomplete="email" required>
+        <label for="register-password">Password</label>
+        <input #password id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+        <button class="auth-submit" type="submit" [disabled]="loading()">{{ loading() ? 'CREATING ACCOUNT…' : 'CREATE ACCOUNT' }}</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a routerLink="/login">Log in</a></p>
+    } @else {
+      <h1>Welcome back</h1>
+      <p class="auth-copy">Log in to view and update your account.</p>
+      @if (message()) { <p class="form-message">{{ message() }}</p> }
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+      <form (submit)="login($event, email.value, password.value)">
+        <label for="login-email">Email address</label>
+        <input #email id="login-email" name="email" type="email" autocomplete="email" required>
+        <label for="login-password">Password</label>
+        <input #password id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="auth-submit" type="submit" [disabled]="loading()">{{ loading() ? 'LOGGING IN…' : 'LOG IN' }}</button>
+      </form>
+      <p class="auth-switch auth-forgot"><button class="auth-text-button" type="button" (click)="startPasswordRecovery()">Forgot password?</button></p>
+      <p class="auth-switch">New to cuzMX? <a routerLink="/register">Create an account</a></p>
+    }
+  </section>
+  <aside class="auth-visual" aria-label="Beauty products">
+    <img class="auth-photo" [class.is-active]="mode() !== 'register'" [src]="loginImage" [attr.aria-hidden]="mode() === 'register' ? 'true' : 'false'" alt="Skincare serum bottles arranged on a pink surface">
+    <img class="auth-photo" [class.is-active]="mode() === 'register'" [src]="registerImage" [attr.aria-hidden]="mode() === 'register' ? 'false' : 'true'" alt="Makeup and beauty products on a pink background">
+    <div class="auth-visual-copy">
+      <span class="auth-visual-eyebrow">MY STORE · BEAUTY EDIT</span>
+      <h2>{{ mode() === 'register' ? 'Make room for a new ritual.' : 'Your favourites are waiting.' }}</h2>
+      <p>{{ mode() === 'register' ? 'Discover the little things that make your routine feel like you.' : 'Come back to the beauty finds that make your day.' }}</p>
+    </div>
+  </aside>
+  </div>
+</main>

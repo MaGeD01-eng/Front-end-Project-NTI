@@ -1,0 +1,10 @@
+<article class="product-card">
+  <a class="product-image" [routerLink]="['/product', product()._id]" [attr.aria-label]="'Details for ' + product().name">
+    <img [src]="product().image.url" [alt]="product().name" loading="lazy">
+    <span class="category-tag">{{ product().category }}</span>
+  </a>
+  <div class="product-info">
+    <div><h3>{{ product().name }}</h3><p>{{ product().price | currency:'EGP' }}</p></div>
+    <a class="product-arrow" [routerLink]="['/product', product()._id]" [attr.aria-label]="'View details for ' + product().name">→</a>
+  </div>
+</article>

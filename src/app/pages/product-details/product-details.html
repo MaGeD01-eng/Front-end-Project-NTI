@@ -1,0 +1,58 @@
+<main class="detail-page">
+  <div class="container detail-container">
+    <a class="back-link" routerLink="/products">Back to the beauty edit</a>
+
+    @if (loading()) {
+      <section class="detail-state" aria-live="polite">
+        <span class="loader" aria-hidden="true"></span>
+        <p>Loading product details...</p>
+      </section>
+    } @else if (error()) {
+      <section class="detail-state detail-error">
+        <span class="eyebrow">THE BEAUTY EDIT</span>
+        <h1>Product unavailable</h1>
+        <p>{{ error() }}</p>
+        <a class="detail-cta" routerLink="/products">Browse products</a>
+      </section>
+    } @else if (product(); as item) {
+      <section class="detail-layout">
+        <div class="detail-image">
+          <img [src]="item.image.url" [alt]="item.name">
+          <span class="image-caption">A LITTLE SOMETHING LOVELY</span>
+        </div>
+
+        <div class="detail-copy">
+          <span class="detail-category">{{ categoryLabel(item.category) }}</span>
+          <p class="detail-kicker">A thoughtful pick for your routine</p>
+          <h1>{{ item.name }}</h1>
+
+          <div class="detail-price">
+            <span>Price</span>
+            <strong>{{ item.price | currency:'EGP' }}</strong>
+          </div>
+
+          <div class="detail-rule"></div>
+
+          <div class="description-block">
+            <h2>About this product</h2>
+            <p class="description">{{ item.description }}</p>
+          </div>
+
+          <div class="detail-note">
+            <span class="note-label">MADE FOR YOUR EVERYDAY RITUAL</span>
+            <p>A lovely addition to your beauty shelf and the moments that are just for you.</p>
+          </div>
+
+          <a class="detail-cta" routerLink="/products">Continue shopping</a>
+        </div>
+      </section>
+    } @else {
+      <section class="detail-state detail-error">
+        <span class="eyebrow">THE BEAUTY EDIT</span>
+        <h1>Product unavailable</h1>
+        <p>We couldn't find the product you were looking for.</p>
+        <a class="detail-cta" routerLink="/products">Browse products</a>
+      </section>
+    }
+  </div>
+</main>

@@ -1,0 +1,24 @@
+<div class="admin-page">
+  <header class="admin-heading"><div><span class="eyebrow">Dashboard</span><h1>Product management</h1><p>Add products, update their details, or remove products you no longer need.</p></div><span class="count-badge">{{ products().length }} products</span></header>
+  <section class="admin-panel product-form">
+    <div class="panel-heading"><div><h2>{{ editingId() ? 'Edit product' : 'Add a product' }}</h2><p>{{ editingId() ? 'Update the details you want to change.' : 'Add the product details and image to publish it.' }}</p></div>@if (editingId()) { <button type="button" class="btn btn-light" (click)="resetForm()">Cancel editing</button> }</div>
+    <form (ngSubmit)="save()">
+      <div class="form-grid">
+        <label>Product name<input name="name" [(ngModel)]="draft.name" required minlength="3" maxlength="30" placeholder="Example: Daily serum"></label>
+        <label>Price (EGP)<input name="price" [(ngModel)]="draft.price" type="number" min="1" required placeholder="0.00"></label>
+        <label>Category<select name="category" [(ngModel)]="draft.category" required><option value="skincare">Skin care</option><option value="makeup">Makeup</option><option value="fragrance">Fragrance</option><option value="haircare">Hair care</option></select></label>
+        <label class="image-field">Product image<input name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" (change)="chooseImage($event)" [required]="!editingId()"><small>{{ selectedImage?.name ?? (editingId() ? 'Optional when editing' : 'Required for new products') }}</small></label>
+        <label class="description-field">Description<textarea name="description" [(ngModel)]="draft.description" rows="4" required minlength="10" placeholder="Write a clear product description..."></textarea></label>
+      </div>
+      <div class="form-actions"><button class="btn btn-accent" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : editingId() ? 'Save changes' : 'Add product' }}</button><button class="btn btn-outline-secondary" type="button" (click)="resetForm()">Clear form</button></div>
+    </form>
+  </section>
+  <section class="admin-panel inventory-panel"><div class="panel-heading"><div><h2>Current products</h2><p>Edit or delete a product from the list.</p></div><button class="btn btn-light" (click)="loadProducts()">Refresh list</button></div>
+    @if (loading()) { <div class="table-state">Loading products...</div> }
+    @else if (loadFailed()) { <div class="table-state"><p>We could not load your products.</p><button class="btn btn-sm btn-outline-dark" (click)="loadProducts()">Try again</button></div> }
+    @else if (!products().length) { <div class="table-state">No products have been added yet.</div> }
+    @else { <div class="table-wrap"><table class="table align-middle"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead><tbody>
+      @for (product of products(); track product._id) { <tr><td><div class="item-cell"><img [src]="product.image.url" [alt]="product.name" loading="lazy"><strong>{{ product.name }}</strong></div></td><td><span class="category-pill">{{ product.category }}</span></td><td class="price-cell">{{ product.price | currency:'EGP' }}</td><td><div class="row-actions"><button class="btn btn-sm btn-outline-dark" (click)="edit(product)">Edit</button><button class="btn btn-sm btn-outline-danger" (click)="remove(product)">Delete</button></div></td></tr> }
+    </tbody></table></div> }
+  </section>
+</div>

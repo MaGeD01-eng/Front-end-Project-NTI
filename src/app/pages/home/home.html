@@ -1,0 +1,97 @@
+<main class="home-page">
+  <section class="hero" aria-label="Featured beauty products">
+    @for (slide of heroSlides; track slide.image; let i = $index) {
+      <img class="hero-photo" [class.is-active]="activeSlide() === i" [src]="slide.image" [alt]="slide.alt" [attr.fetchpriority]="i === 0 ? 'high' : 'auto'">
+    }
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <p class="hero-kicker">Your little moment of beauty</p>
+      <h1>MAKE ROOM<br />FOR YOUR GLOW.</h1>
+      <p class="hero-description">Meet the skincare, makeup, and feel-good essentials that make getting ready your favourite part of the day.</p>
+      <div class="hero-actions">
+        <a class="hero-button hero-button-primary" routerLink="/products">SHOP THE COLLECTION</a>
+        <a class="hero-button hero-button-outline" routerLink="/about">OUR STORY</a>
+      </div>
+    </div>
+    <div class="slide-controls" aria-label="Featured beauty photos">
+      @for (slide of heroSlides; track slide.image; let i = $index) {
+        <button type="button" class="slide-dot" [class.is-active]="activeSlide() === i" [attr.aria-label]="'Show beauty photo ' + (i + 1)" [attr.aria-pressed]="activeSlide() === i" (click)="showSlide(i)"></button>
+      }
+    </div>
+    <span class="hero-side-note">A BEAUTY EDIT · MADE FOR YOU</span>
+  </section>
+
+  <section class="promise-strip" aria-label="Explore beauty">
+    <div class="container promise-items">
+      <span>SKINCARE</span><span>MAKEUP</span><span>FRAGRANCE</span><span>YOUR DAILY RITUAL</span>
+    </div>
+  </section>
+
+  <section class="featured-section container">
+    <div class="section-heading">
+      <div><span class="eyebrow">THE GOOD STUFF</span><h2>Meet your new favourites</h2><p>A little something lovely for your everyday routine.</p></div>
+      <a class="text-link" routerLink="/products">Shop all products <span aria-hidden="true">→</span></a>
+    </div>
+    @if (featuredProducts().length) {
+      <div class="featured-grid">@for (product of featuredProducts(); track product._id) { <app-card [product]="product" /> }</div>
+    } @else {
+      <div class="collection-note"><p>Your next beauty favourite is waiting to be found. Browse the collection and find a new essential.</p><a routerLink="/products">Browse products <span aria-hidden="true">→</span></a></div>
+    }
+  </section>
+
+  <section class="ritual-banner">
+    <div class="ritual-photo">
+      <img src="https://images.unsplash.com/photo-1748543668643-1ada33167539?auto=format&fit=crop&w=1400&q=85" alt="Skincare cream and serum textures in soft natural light" loading="lazy">
+      <span class="photo-stamp">YOUR<br>GLOW<br>RITUAL</span>
+    </div>
+    <div class="ritual-copy">
+      <span class="eyebrow">A MOMENT, JUST FOR YOU</span>
+      <h2>Make your<br>everyday glow<br>a little ritual.</h2>
+      <p>Slow down, layer on the good stuff, and let your routine feel like a treat. Your shelf called — it wants something lovely.</p>
+      <a class="text-link" routerLink="/products">Find your daily essentials <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="category-section container">
+    <div class="section-heading category-heading">
+      <div><span class="eyebrow">A LITTLE OF EVERYTHING</span><h2>What are you in the mood for?</h2><p>Explore the beauty shelf, your way.</p></div>
+    </div>
+    <div class="category-grid">
+      <a class="category-tile" routerLink="/products" [queryParams]="{ category: 'skincare' }">
+        <img src="https://images.unsplash.com/photo-1643123158251-3a66f53a4635?auto=format&fit=crop&w=900&q=85" alt="A curated collection of skincare products on a pink background" loading="lazy">
+        <span class="category-overlay"><small>01 · NOURISH</small><strong>Skin care</strong><span>Explore the edit</span></span>
+      </a>
+      <a class="category-tile" routerLink="/products" [queryParams]="{ category: 'makeup' }">
+        <img src="https://images.unsplash.com/photo-1653784097013-786a8965ea3b?auto=format&fit=crop&w=900&q=85" alt="Colourful beauty products and cosmetics arranged on a pink surface" loading="lazy">
+        <span class="category-overlay"><small>02 · PLAY</small><strong>Makeup</strong><span>Explore the edit</span></span>
+      </a>
+      <a class="category-tile" routerLink="/products" [queryParams]="{ category: 'fragrance' }">
+        <img src="https://images.unsplash.com/photo-1630573133526-8d090e0269af?auto=format&fit=crop&w=900&q=85" alt="Elegant pink perfume bottle beside a flower" loading="lazy">
+        <span class="category-overlay"><small>03 · DISCOVER</small><strong>Fragrance</strong><span>Explore the edit</span></span>
+      </a>
+      <a class="category-tile" routerLink="/products" [queryParams]="{ category: 'haircare' }">
+        <img src="https://images.unsplash.com/photo-1686121544242-5780a88db2ae?auto=format&fit=crop&w=900&q=85" alt="Hair care and shampoo bottles arranged on a pink background" loading="lazy">
+        <span class="category-overlay"><small>04 · CARE</small><strong>Hair care</strong><span>Explore the edit</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="campaign-banner">
+    <img src="https://images.unsplash.com/photo-1590156220690-dc1aac36db9c?auto=format&fit=crop&w=2000&q=85" alt="Bold red lipstick in a dramatic beauty product photograph" loading="lazy">
+    <div class="campaign-shade"></div>
+    <div class="campaign-copy">
+      <span class="eyebrow">A LITTLE EXTRA, EVERY DAY</span>
+      <h2>Because you<br>deserve the<br>good stuff.</h2>
+      <p>Find the finishing touch that feels like you.</p>
+      <a class="hero-button hero-button-primary" routerLink="/products">FIND YOUR FAVOURITE</a>
+    </div>
+    <span class="campaign-caption">THE BEAUTY EDIT · VOL. 01</span>
+  </section>
+
+  <section class="about-callout">
+    <div class="container callout-inner">
+      <img class="callout-mark" src="cuzmx-logo.svg" alt="" aria-hidden="true">
+      <div><span class="eyebrow">A NOTE FROM US</span><h2>Beauty feels better<br>when it feels like you.</h2><p>We believe the little things in your routine can make your day. So we bring together lovely finds with a little more personality, made for the way you like to feel.</p><a class="text-link" routerLink="/about">Read our story <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</main>

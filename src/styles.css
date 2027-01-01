@@ -1,0 +1,83 @@
+/* You can add global styles to this file, and also import other style files */
+
+::view-transition-old(root) {
+  animation: route-fade-out 140ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: route-fade-in 260ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes route-fade-out {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes route-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1ms; }
+}
+
+/* On the home page, let the hero reach the top edge and place the navigation over it. */
+body:has(app-home) app-navbar { position: absolute; z-index: 30; top: 0; right: 0; left: 0; display: block; }
+body:has(app-home) .site-header { border-bottom-color: transparent; background: linear-gradient(180deg, #32151bd9, #32151b70 62%, transparent); }
+body:has(app-home) .brand-mark, body:has(app-home) .navbar-nav .nav-link, body:has(app-home) .nav-account { color: #fff; }
+body:has(app-home) .brand-mark:hover, body:has(app-home) .navbar-nav .nav-link:hover, body:has(app-home) .navbar-nav .nav-link.active, body:has(app-home) .nav-account:hover { color: #ffd4d5; }
+body:has(app-home) .nav-account:hover { background: #ffffff20; }
+body:has(app-home) .navbar-toggler { border-color: #ffffff80; }
+body:has(app-home) .navbar-toggler-icon { filter: invert(1); }
+body:has(app-home) .nav-admin { border: 1px solid #ffffffb0; color: #fff; background: #32151b66; }
+body:has(app-home) .nav-admin:hover { color: #582333; background: #fff6f3; }
+@media (max-width: 991px) {
+  body:has(app-home) #mainNav { margin-top: .5rem; padding: .7rem 1rem; border: 1px solid #ffffff30; border-radius: 14px; background: #32151be8; backdrop-filter: blur(12px); }
+}
+
+/* ===== Visual polish: one identity across every page ===== */
+:root {
+  --rose: #a93654;
+  --rose-deep: #78283e;
+  --plum: #38252a;
+  --blush: #fff4f1;
+  --font-display: 'Fraunces', Georgia, serif;
+  --bs-body-font-family: 'Figtree', system-ui, sans-serif;
+  --bs-body-color: var(--plum);
+  --bs-body-bg: #fffaf8;
+  --bs-link-color-rgb: 169, 54, 84;
+  --bs-link-hover-color-rgb: 120, 40, 62;
+  --bs-border-color: #f0dfe1;
+}
+
+h1, h2, h3, .brand-mark, .category-overlay strong {
+  font-family: var(--font-display) !important;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+::selection { color: #fff; background: var(--rose); }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.hero :focus-visible, .campaign-banner :focus-visible, .category-tile:focus-visible { outline-color: #fff; }
+
+.btn { --bs-btn-border-radius: 999px; --bs-btn-padding-x: 1.25rem; --bs-btn-font-weight: 700; }
+.btn-dark, .btn-accent {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--rose-deep);
+  --bs-btn-border-color: var(--rose-deep);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rose);
+  --bs-btn-hover-border-color: var(--rose);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--plum);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--rose-deep);
+}
+body .hero-button { border-radius: 999px; }
+
+/* The signature shape: a soft arch, like a vanity mirror */
+body .category-tile { border-radius: 999px 999px 18px 18px; }
+body .category-tile::after { border-radius: 999px 999px 10px 10px; }
+body .category-overlay { text-align: center; align-items: center; }
+
+/* Calmer hero headline */
+body .hero h1:hover { color: #fffaf8; transform: none; text-shadow: none; }

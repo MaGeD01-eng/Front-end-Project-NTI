@@ -1,0 +1,20 @@
+<main class="products-page container">
+  <header class="page-heading">
+    <span class="eyebrow">Explore the collection</span>
+    <h1>All Products</h1>
+    <p>Browse the collection and find the right fit for you.</p>
+  </header>
+  <section class="catalog-tools" aria-label="Find products">
+    <label class="search-control"><span>Search products</span><input type="search" [value]="search()" (input)="updateSearch($any($event.target).value)" placeholder="Search by name or details" autocomplete="off"></label>
+    <label><span>Category</span><select [value]="category()" (change)="updateCategory($any($event.target).value)"><option value="">All categories</option><option value="skincare">Skin care</option><option value="makeup">Makeup</option><option value="fragrance">Fragrance</option><option value="haircare">Hair care</option></select></label>
+    <label><span>Sort by</span><select [value]="sort()" (change)="updateSort($any($event.target).value)"><option value="-createdAt">Newest</option><option value="price">Price: low to high</option><option value="-price">Price: high to low</option><option value="name">Name: A to Z</option><option value="-name">Name: Z to A</option></select></label>
+  </section>
+  @if (loading()) { <div class="state-card"><span class="loader"></span><p>Loading products...</p></div> }
+  @else if (error()) { <div class="state-card error-state"><h2>Something went wrong</h2><p>{{ error() }}</p><button class="btn btn-dark" (click)="loadProducts()">Try again</button></div> }
+  @else if (!products().length) { <div class="state-card"><h2>No products found</h2><p>Try changing your search or filters.</p></div> }
+  @else {
+    <div class="results-line"><span>{{ productCount() }} products</span></div>
+    <div class="product-grid">@for (product of products(); track product._id) { <app-card [product]="product" /> }</div>
+    @if (totalPages() > 1) { <nav class="pagination-row" aria-label="Product pages"><button class="page-button" [disabled]="page() <= 1" (click)="changePage(page() - 1)">Previous</button><span>Page {{ page() }} of {{ totalPages() }}</span><button class="page-button" [disabled]="page() >= totalPages()" (click)="changePage(page() + 1)">Next</button></nav> }
+  }
+</main>

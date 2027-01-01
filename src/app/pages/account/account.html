@@ -1,0 +1,27 @@
+<main class="account-page container">
+  <section class="account-card">
+    <header class="account-heading">
+      <div><span class="account-eyebrow">MY ACCOUNT</span><h1>Your profile</h1><p>Manage your personal details and sign-in information.</p></div>
+      <button class="logout-button" type="button" (click)="logout()">Log out</button>
+    </header>
+
+    @if (loading()) {
+      <div class="account-state">Loading your account…</div>
+    } @else if (auth.currentUser(); as user) {
+      @if (message()) { <p class="account-message" role="status">{{ message() }}</p> }
+      @if (error()) { <p class="account-error" role="alert">{{ error() }}</p> }
+      @if (editing()) {
+        <form class="profile-form" (submit)="$event.preventDefault(); saveProfile(name.value, email.value)">
+          <label for="profile-name">Full name</label>
+          <input #name id="profile-name" name="name" type="text" [value]="user.name" minlength="3" maxlength="30" required>
+          <label for="profile-email">Email address</label>
+          <input #email id="profile-email" name="email" type="email" [value]="user.email" required>
+          <div class="profile-actions"><button class="save-button" type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save changes' }}</button><button class="cancel-button" type="button" (click)="editing.set(false)">Cancel</button></div>
+        </form>
+      } @else {
+        <dl class="profile-details"><div><dt>Full name</dt><dd>{{ user.name }}</dd></div><div><dt>Email address</dt><dd>{{ user.email }}</dd></div><div><dt>Account type</dt><dd>{{ user.role === 'admin' ? 'Administrator' : 'Customer' }}</dd></div><div><dt>Email status</dt><dd>{{ user.isConfirmed ? 'Verified' : 'Not verified' }}</dd></div></dl>
+        <button class="save-button" type="button" (click)="editing.set(true)">Edit profile</button>
+      }
+    }
+  </section>
+</main>
